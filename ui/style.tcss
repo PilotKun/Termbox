@@ -1,0 +1,6 @@
+Screen {
+    background: $surface;
+}
+Static {
+    content-align: center middle;
+}
