@@ -1,15 +1,13 @@
-from textual.app import App, ComposeResult
-from textual.widgets import Header, Footer, Static
+from textual.app import App
+from ui.screens.home import HomeScreen
 
 class MovieApp(App):
-    CSS_PATH = "style.tcss" # Link the CSS file here
+    CSS_PATH = "style.tcss"
+    
+    def on_mount(self):
+        # Immediately push the Home Screen when the app starts
+        self.push_screen(HomeScreen())
 
-    BINDINGS = [
-        ("q", "quit", "Quit"),
-        ("d", "toggle_dark", "DARK mode"),
-    ]
-
-def compose(self) -> ComposeResult:
-    yield Header()
-    yield Static("Welcome to the Movie App! (Skeleton Mode)")
-    yield Footer()
+if __name__ == "__main__":
+    app = MovieApp()
+    app.run()

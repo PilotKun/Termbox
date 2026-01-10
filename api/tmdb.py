@@ -11,7 +11,7 @@ def get_headers() -> Dict[str, str]:
         raise ValueError("TMDB API key not found in environment variables.")
     return{}
 
-def search_catelog(querry:str) -> List[Dict[str, Any]]:
+def search_catalog(query: str) -> List[Dict[str, Any]]:
     api_key = os.getenv("TMDB_API_KEY")
     if not api_key:
         print("Error: No API key found")
@@ -20,7 +20,7 @@ def search_catelog(querry:str) -> List[Dict[str, Any]]:
     endpoint = f'{BASE_URL}/search/multi'
     params = {
         "api_key": api_key,
-        "query": querry,
+        "query": query,
         "include_adult": False,
         "language": "en-US",
         "page": 1
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     load_dotenv()
 
     print("Testing Search")
-    results = search_catelog("Breaking Bad")
+    results = search_catalog("Breaking Bad")
     if results:
         print(f"Found {len(results)} results.")
         print(f"Top result: {results[0]['title']} ({results[0]['media_type']})")

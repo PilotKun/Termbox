@@ -1,6 +1,68 @@
+/* ui/styles.tcss */
+
 Screen {
+    layout: grid;
+    grid-size: 2; /* Columns: Sidebar | Main Content */
+    grid-columns: 25% 75%;
     background: $surface;
 }
-Static {
-    content-align: center middle;
+
+/* --- SIDEBAR STYLING --- */
+#sidebar {
+    height: 100%;
+    row-span: 2;
+    background: $panel;
+    border-right: solid $primary;
+    padding: 1;
+}
+
+#search-box {
+    margin-bottom: 1;
+    height: 3
+}
+
+#results-list {
+    height: 1fr;
+    border: solid $secondary;
+}
+
+/* --- MAIN CONTENT STYLING --- */
+#main-content {
+    height: 100%;
+    padding: 1;
+    align: center middle;
+}
+
+/* This class hides elements until we need them */
+.hidden {
+    display: none;
+}
+
+Label {
+    padding: 1;
+}
+
+#details-container {
+    height: auto;
+    border: solid $accent; /* Highlights the box */
+    padding: 1;
+}
+
+#details-title {
+    text-style: bold;
+    color: #ff79c6; /* The pink color you liked */
+    text-align: center;
+    width: 100%;
+    margin-bottom: 1;
+}
+
+#details-meta {
+    color: $text-muted;
+    text-align: center;
+    margin-bottom: 1;
+    border-bottom: solid $primary;
+}
+
+#details-overview {
+    margin-top: 1;
 }
