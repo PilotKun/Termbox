@@ -2,7 +2,7 @@
 data/user_data.db
 
 # Pycache
+__pycache__/
+api/__pycache__/
 ui/__pycache__/
 ui/screens/__pycache__/
-api/__pycache__/
-__pycache__/
