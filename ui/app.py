@@ -1,13 +1,21 @@
 from textual.app import App
 from ui.screens.home import HomeScreen
 
-class MovieApp(App):
+class ListTUI(App):
     CSS_PATH = "style.tcss"
-    
-    def on_mount(self):
-        # Immediately push the Home Screen when the app starts
-        self.push_screen(HomeScreen())
 
-if __name__ == "__main__":
-    app = MovieApp()
-    app.run()
+    def __init__(self, tmdb_client):
+        super().__init__()
+        self.tmdb_client = tmdb_client
+
+    def on_mount(self):
+        self.push_screen(HomeScreen(self.tmdb_client))
+
+    # helper to allow widgets to call back to the app/screen
+    def action_show_details(self, item: dict):
+        if isinstance(self.screen, HomeScreen):
+            self.screen.show_details(item)
+
+    def call_from_child(self, method_name, *args):
+        if hasattr(self.screen, method_name):
+            getattr(self.screen, method_name)(*args)
