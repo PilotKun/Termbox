@@ -194,7 +194,7 @@ class DetailsView(Container):
             
             if image_data:
                 img = PILImage.open(BytesIO(image_data))
-                img_path = Path("tmdb_poster.png") # Simplified path
+                img_path = Path("/tmp/tmdb_poster.png")
                 img.save(str(img_path))
                 
                 poster_widget = self.query_one("#dt-poster", Image)
