@@ -5,63 +5,64 @@ from textual.containers import Vertical, VerticalScroll
 from ui.widgets import ResultWidget, DetailsView
 
 class HomeScreen(Screen):
-    def __init__(self, temdb_client):
+    def __init__(self, tmdb_client):
         super().__init__()
-        self.tmdb_client = temdb_client
+        self.tmdb_client = tmdb_client
 
     def compose(self) -> ComposeResult:
         with Vertical(id="sidebar"):
-            yield Input(placeholder="Search Movies/TV Shows..", id="widget-1")
+            yield Input(placeholder="Search Movies/TV Shows...", id="widget-1")
             yield Static("Menu Options", id="widget-2")
             yield Static("User Stats", id="widget-3")
             yield Static("Settings", id="widget-4")
 
         with Vertical(id="main-content"):
-            yield Static("Home / Search Results", id="widget-5")
+            yield Static("Home / Search Results", id="widget-8")
             with VerticalScroll(id="results-container"):
                 yield Static("Search for movies, TV shows, and more...", classes="placeholder")
 
-    async def on_inputsubmitted(self, event: Input.Submitted):
+    async def on_input_submitted(self, event: Input.Submitted):
         query = event.value.strip()
         if not query:
             return
-
+            
         content_area = self.query_one("#main-content")
-        # ensure we are in result view
+        # Ensure we are in result view
         if content_area.query("DetailsView"):
-            content_area.children[-1].remove()
-            await content_area.mount(VerticalScroll(id="results-container"))
-        results_cont = self.query_one("#results-container")
+             content_area.children[-1].remove()
+             await content_area.mount(VerticalScroll(id="results-container"))
 
-        # clear previous results
+        results_cont = self.query_one("#results-container")
+        
+        # Clear previous results
         for child in results_cont.children:
             await child.remove()
-
-        # show loading message
-        loading = Static("Searching TMDB...", classes="placeholders")
+        
+        # Show loading message
+        loading = Static("Searching TMDB...", classes="placeholder")
         await results_cont.mount(loading)
-
+        
         try:
             search_data = await self.tmdb_client.search_multi(query)
             await loading.remove()
-
+            
             if search_data and search_data.get("results"):
+                # Filter out person results and limit to 18
                 results = [r for r in search_data["results"] if r.get("media_type") != "person"][:18]
-
+                
                 if results:
                     for item in results:
                         await results_cont.mount(ResultWidget(item))
                 else:
                     await results_cont.mount(Static("No movies or TV shows found.", classes="placeholder"))
             else:
-                await results_cont.mount(Static("No results found., Try a different search.", classes="placeholder"))
-        
+                await results_cont.mount(Static("No results found. Try a different search.", classes="placeholder"))
+                
         except Exception as e:
             await loading.remove()
             await results_cont.mount(Static(f"Error: {str(e)}", classes="placeholder"))
 
-    def show_detail(self, item: dict):
+    def show_details(self, item: dict):
         content_area = self.query_one("#main-content")
         content_area.children[-1].remove()
         content_area.mount(DetailsView(item, self.tmdb_client))
-

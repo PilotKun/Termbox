@@ -1,16 +1,14 @@
 from textual.app import ComposeResult
-from textual.events import Click
 from textual.widgets import Static, Button, Select, Digits
 from textual.containers import Vertical, VerticalScroll, Horizontal, Container
 from textual_image.widget import Image
-from PIL import Image as PLImage
-from pathlib import Path
+from PIL import Image as PILImage
 from io import BytesIO
+from pathlib import Path
 
 # --- CUSTOM WIDGET: Counter Button ---
 class CounterBtn(Button):
-    # Fixed type hint: 'id' can be None
-    def __init__(self, label_prefix: str, id: str | None = None, classes: str = ""):
+    def __init__(self, label_prefix: str, id: str = None, classes: str = ""):
         super().__init__(label=f"{label_prefix}: 0", id=id, classes=classes)
         self.count = 0
         self.prefix = label_prefix
@@ -19,35 +17,37 @@ class CounterBtn(Button):
         self.count += 1
         self.label = f"{self.prefix}: {self.count}"
 
+
 # --- Search Result Widget ---
 class ResultWidget(Static):
-    def __init__(self, item:dict):
+    def __init__(self, item: dict):
         super().__init__()
         self.item = item
         self.media_type = item.get("media_type", "movie")
-
-        # handle different types of results
+        
+        # Handle different types of results
         if self.media_type == "movie":
-            self.title = item.get("title", "Unknown") # Fixed typo "Unkown"
+            self.title = item.get("title", "Unknown")
             self.year = item.get("release_date", "N/A")[:4] if item.get("release_date") else "N/A"
         elif self.media_type == "tv":
-            self.title = item.get("name", "Unknown") # Fixed typo "Unkown"
+            self.title = item.get("name", "Unknown")
             self.year = item.get("first_air_date", "N/A")[:4] if item.get("first_air_date") else "N/A"
-        else:
+        else:  # person
             self.title = item.get("name", "Unknown")
             self.year = "Person"
-
+            
         self.item_id = item.get("id")
 
     def compose(self) -> ComposeResult:
         media_label = f"[{self.media_type.upper()}]" if self.media_type != "movie" else ""
         yield Static(f"{media_label} {self.title}", classes="result-title")
-        yield Static(f"year: {self.year}", classes="result-title")
+        yield Static(f"Year: {self.year}", classes="result-year")
 
     def on_click(self) -> None:
         if self.media_type != "person":
-            # Added type ignore to bypass the "call_from_child" attribute error
-            self.app.call_from_child("show_detials", self.item) # type: ignore
+            # We call a method on the app or screen to show details
+            self.app.call_from_child("show_details", self.item)
+
 
 # --- Details View ---
 class DetailsView(Container):
@@ -122,10 +122,6 @@ class DetailsView(Container):
             stats_widget.update(f"Error loading details: {str(e)}")
 
     def _update_ui_text(self):
-        # GUARD CLAUSE: Stops execution if details is None, fixing all the "get" errors
-        if self.details is None:
-            return
-
         # Stats Widget Logic
         if self.media_type == "tv":
             episodes = self.details.get("number_of_episodes", 0)
@@ -197,9 +193,8 @@ class DetailsView(Container):
             image_data = await self.tmdb_client.get_poster_image(poster_path)
             
             if image_data:
-                # Corrected: Use PLImage alias
-                img = PLImage.open(BytesIO(image_data))
-                img_path = Path("tmdb_poster.png") 
+                img = PILImage.open(BytesIO(image_data))
+                img_path = Path("tmdb_poster.png") # Simplified path
                 img.save(str(img_path))
                 
                 poster_widget = self.query_one("#dt-poster", Image)

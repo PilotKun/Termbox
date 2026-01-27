@@ -1,4 +1,3 @@
-## api/tmdb.py
 import aiohttp
 from typing import Optional
 

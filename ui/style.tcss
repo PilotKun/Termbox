@@ -1,68 +1,83 @@
-/* ui/styles.tcss */
+Screen { layout: horizontal; }
+#sidebar { width: 30%; height: 100%; min-width: 30; }
+Input#widget-1 { height: 3; border: solid yellow; }
+#widget-2, #widget-3, #widget-4 { height: 1fr; border: solid yellow; content-align: center middle; }
 
-Screen {
-    layout: grid;
-    grid-size: 2; /* Columns: Sidebar | Main Content */
-    grid-columns: 25% 75%;
-    background: $surface;
+#main-content { width: 70%; height: 100%; }
+#widget-8 { height: 3; border: solid yellow; content-align: center middle; }
+
+#results-container { 
+    height: 1fr; border: solid yellow; layout: grid;             
+    grid-size-columns: 3; grid-columns: 1fr 1fr 1fr; grid-gutter: 1;           
+    padding: 1; overflow-y: scroll; grid-rows: auto;
 }
 
-/* --- SIDEBAR STYLING --- */
-#sidebar {
+ResultWidget { height: 10; border: solid yellow; padding: 1; }
+ResultWidget:hover { opacity: 0.8; }
+.result-title { text-align: center; text-style: bold; border: none; height: auto; }
+.result-year { text-align: center; border: none; background: transparent; height: auto; }
+
+/* --- DETAILS VIEW CSS --- */
+DetailsView { height: 1fr; border: solid yellow; layout: vertical; }
+
+#details-top {
+    height: 45%;
+    border-bottom: solid yellow;
+    align: left middle;
+    layout: horizontal;
+}
+
+#dt-poster {
+    width: 25%;
     height: 100%;
-    row-span: 2;
-    background: $panel;
-    border-right: solid $primary;
-    padding: 1;
+    border-right: solid yellow;
+    content-align: center middle;
 }
 
-#search-box {
-    margin-bottom: 1;
-    height: 3
-}
-
-#results-list {
-    height: 1fr;
-    border: solid $secondary;
-}
-
-/* --- MAIN CONTENT STYLING --- */
-#main-content {
+#dt-score-box {
+    width: 26;
+    min-width: 26;
     height: 100%;
-    padding: 1;
-    align: center middle;
+    padding: 2 1;
+    align: left top;
 }
 
-/* This class hides elements until we need them */
-.hidden {
-    display: none;
+.score-label { text-style: bold; padding: 0 1; text-align: center; width: 100%; margin-bottom: 0; height: 1; }
+.score-number { text-align: center; width: 100%; margin-bottom: 0; height: auto; padding-top: 1; }
+
+#dt-right-col {
+    width: 1fr;
+    height: 100%;
+    padding: 2 3;
+    align: left top;
 }
 
-Label {
-    padding: 1;
+#dt-stats-text { margin-bottom: 2; text-align: left; height: auto; padding-top: 0; }
+
+#dt-controls-row { height: auto; width: 100%; align: left middle; margin-top: 2; layout: horizontal; }
+
+.control-item-btn { border: none; margin-right: 2; padding: 0 2; height: 3; min-width: 15; content-align: center middle; }
+.control-item-btn:hover { opacity: 0.8; }
+
+.control-item-select { 
+    width: 20; 
+    margin-right: 2; 
+    height: 3; 
 }
 
-#details-container {
-    height: auto;
-    border: solid $accent; /* Highlights the box */
-    padding: 1;
-}
-
-#details-title {
-    text-style: bold;
-    color: #ff79c6; /* The pink color you liked */
-    text-align: center;
+.control-item-select > .select-button {
     width: 100%;
-    margin-bottom: 1;
+    height: 100%;
+    border: none;
+    padding: 0 1;
+    content-align: left middle;
 }
 
-#details-meta {
-    color: $text-muted;
-    text-align: center;
-    margin-bottom: 1;
-    border-bottom: solid $primary;
+.control-item-select > .select-button:hover {
+    opacity: 0.8;
 }
 
-#details-overview {
-    margin-top: 1;
-}
+#details-bottom { height: 1fr; layout: horizontal; }
+#dt-synopsis-box { width: 70%; height: 100%; border-right: solid yellow; padding: 1 2; padding-top: 2; }
+#dt-info-sidebar { width: 30%; height: 100%; padding: 1; }
+.section-title { text-style: bold; margin-bottom: 1; }
