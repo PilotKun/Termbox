@@ -5,15 +5,22 @@ from textual_image.widget import Image
 from PIL import Image as PILImage
 from io import BytesIO
 from pathlib import Path
+from typing import Optional
 
 # --- CUSTOM WIDGET: Counter Button ---
 class CounterBtn(Button):
-    def __init__(self, label_prefix: str, id: str = None, classes: str = ""):
+    # Fix 1: Use Optional[int] so Pylance knows None is acceptable
+    def __init__(self, label_prefix: str, max_val: Optional[int] = None, id: Optional[str] = None, classes: str = ""):
         super().__init__(label=f"{label_prefix}: 0", id=id, classes=classes)
         self.count = 0
         self.prefix = label_prefix
+        # Actually assign the max_val to the instance
+        self.max_val = max_val
 
     def on_click(self) -> None:
+        if self.max_val is not None and self.count >= self.max_val:
+            return # Stop incrementing when max is reached
+        
         self.count += 1
         self.label = f"{self.prefix}: {self.count}"
 
@@ -45,8 +52,8 @@ class ResultWidget(Static):
 
     def on_click(self) -> None:
         if self.media_type != "person":
-            # We call a method on the app or screen to show details
-            self.app.call_from_child("show_details", self.item)
+            # Silence Pylance error for custom app method
+            self.app.call_from_child("show_details", self.item) # type: ignore
 
 
 # --- Details View ---
@@ -81,9 +88,13 @@ class DetailsView(Container):
                         prompt="Status",
                         classes="control-item-select"
                     )
-                    yield CounterBtn("Score", classes="control-item-btn")
+                    # Limit score to 10
+                    yield CounterBtn("Score", max_val=10, classes="control-item-btn")
+                    
                     if self.media_type == "tv":
-                        yield CounterBtn("Episodes", classes="control-item-btn")
+                        # Add tracking for both Seasons and Episodes
+                        yield CounterBtn("Season", classes="control-item-btn", id="btn-season")
+                        yield CounterBtn("Episodes", classes="control-item-btn", id="btn-episode")
                     else:
                         yield CounterBtn("Watch Count", classes="control-item-btn")
 
@@ -122,6 +133,10 @@ class DetailsView(Container):
             stats_widget.update(f"Error loading details: {str(e)}")
 
     def _update_ui_text(self):
+        # Fix 3: Ensure self.details is populated before calling .get()
+        if not isinstance(self.details, dict):
+            return
+
         # Stats Widget Logic
         if self.media_type == "tv":
             episodes = self.details.get("number_of_episodes", 0)

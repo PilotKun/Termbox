@@ -4,6 +4,16 @@ from textual.widgets import Static, Input
 from textual.containers import Vertical, VerticalScroll
 from ui.widgets import ResultWidget, DetailsView
 
+# Use an 'r' before the string so backslashes don't break the formatting!
+HOME_ASCII = r"""
+  _______                  ____            
+ |__   __|                |  _ \           
+    | | ___ _ __ _ __ ___ | |_) | _____  __
+    | |/ _ \ '__| '_ ` _ \|  _ < / _ \ \/ /
+    | |  __/ |  | | | | | | |_) | (_) >  < 
+    |_|\___|_|  |_| |_| |_|____/ \___/_/\_\
+"""
+
 class HomeScreen(Screen):
     def __init__(self, tmdb_client):
         super().__init__()
@@ -19,7 +29,7 @@ class HomeScreen(Screen):
         with Vertical(id="main-content"):
             yield Static("Home / Search Results", id="widget-8")
             with VerticalScroll(id="results-container"):
-                yield Static("Search for movies, TV shows, and more...", classes="placeholder")
+                yield Static(HOME_ASCII, id="home-ascii")
 
     async def on_input_submitted(self, event: Input.Submitted):
         query = event.value.strip()

@@ -1,28 +1,38 @@
 Screen { layout: horizontal; }
 #sidebar { width: 30%; height: 100%; min-width: 30; }
-Input#widget-1 { height: 3; border: solid yellow; }
-#widget-2, #widget-3, #widget-4 { height: 1fr; border: solid yellow; content-align: center middle; }
+Input#widget-1 { height: 3; border: orange; }
+#widget-2, #widget-3, #widget-4 { height: 1fr; border: solid orange; content-align: center middle; }
 
 #main-content { width: 70%; height: 100%; }
-#widget-8 { height: 3; border: solid yellow; content-align: center middle; }
+#widget-8 { height: 3; border: solid orange; content-align: center middle; }
 
 #results-container { 
-    height: 1fr; border: solid yellow; layout: grid;             
+    height: 1fr; border: solid orange; layout: grid;             
     grid-size-columns: 3; grid-columns: 1fr 1fr 1fr; grid-gutter: 1;           
     padding: 1; overflow-y: scroll; grid-rows: auto;
 }
 
-ResultWidget { height: 10; border: solid yellow; padding: 1; }
+#home-ascii {
+    width: 100%;
+    height: 100%;
+    column-span: 3;
+    content-align: center middle;
+    text-align: center;
+    color: $accent;
+    border: none;
+}
+
+ResultWidget { height: 10; border: solid orange; padding: 1; }
 ResultWidget:hover { opacity: 0.8; }
 .result-title { text-align: center; text-style: bold; border: none; height: auto; }
 .result-year { text-align: center; border: none; background: transparent; height: auto; }
 
 /* --- DETAILS VIEW CSS --- */
-DetailsView { height: 1fr; border: solid yellow; layout: vertical; }
+DetailsView { height: 1fr; border: solid orange; layout: vertical; }
 
 #details-top {
     height: 45%;
-    border-bottom: solid yellow;
+    border-bottom: solid orange;
     align: left middle;
     layout: horizontal;
 }
@@ -30,7 +40,7 @@ DetailsView { height: 1fr; border: solid yellow; layout: vertical; }
 #dt-poster {
     width: 25%;
     height: 100%;
-    border-right: solid yellow;
+    border-right: solid orange;
     content-align: center middle;
 }
 
@@ -78,6 +88,6 @@ DetailsView { height: 1fr; border: solid yellow; layout: vertical; }
 }
 
 #details-bottom { height: 1fr; layout: horizontal; }
-#dt-synopsis-box { width: 70%; height: 100%; border-right: solid yellow; padding: 1 2; padding-top: 2; }
+#dt-synopsis-box { width: 70%; height: 100%; border-right: solid orange; padding: 1 2; padding-top: 2; }
 #dt-info-sidebar { width: 30%; height: 100%; padding: 1; }
 .section-title { text-style: bold; margin-bottom: 1; }
