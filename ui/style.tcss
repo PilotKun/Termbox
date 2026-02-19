@@ -91,3 +91,57 @@ DetailsView { height: 1fr; border: solid orange; layout: vertical; }
 #dt-synopsis-box { width: 70%; height: 100%; border-right: solid orange; padding: 1 2; padding-top: 2; }
 #dt-info-sidebar { width: 30%; height: 100%; padding: 1; }
 .section-title { text-style: bold; margin-bottom: 1; }
+
+/* --- FOCUS NAVIGATION STYLES --- */
+Input:focus, Button:focus {
+    border: solid white;
+    background: #333333; /* Highlights widget when tabbed to */
+}
+
+.sidebar-btn {
+    width: 100%;
+    margin-bottom: 1;
+    border: none;
+    height: 3;
+}
+
+/* --- LIST VIEW STYLES --- */
+#list-tabs {
+    height: 3;
+    margin-bottom: 1;
+    layout: horizontal;
+    width: 100%;
+}
+
+.list-tab-btn {
+    min-width: 12;
+    height: 3;
+    margin-right: 1;
+    content-align: center middle;
+    border: none;
+}
+
+#list-items-container {
+    height: 1fr;
+    border: solid yellow;
+}
+
+/* --- FLOATING MODAL STYLES --- */
+AddToListModal {
+    align: center middle;
+    background: rgba(0, 0, 0, 0.7); /* Dims the background behind the modal */
+}
+
+#modal-container {
+    width: 40;
+    height: auto;
+    padding: 2;
+    border: thick yellow;
+    background: $surface;
+    content-align: center middle;
+}
+
+.modal-btn {
+    width: 100%;
+    margin-bottom: 1;
+}

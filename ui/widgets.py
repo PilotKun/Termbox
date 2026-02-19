@@ -6,6 +6,7 @@ from PIL import Image as PILImage
 from io import BytesIO
 from pathlib import Path
 from typing import Optional
+from ui.screens.modals import AddToListModal
 
 # --- CUSTOM WIDGET: Counter Button ---
 class CounterBtn(Button):
@@ -76,25 +77,14 @@ class DetailsView(Container):
                 rating = self.item_data.get("vote_average", 0)
                 yield Digits(f"{rating:.1f}", classes="score-number")
 
-            # Stats & Controls
             with Vertical(id="dt-right-col"):
-                # Stats text
                 yield Static("Loading details...", id="dt-stats-text")
-
-                # Controls Row
                 with Horizontal(id="dt-controls-row"):
-                    yield Select(
-                        options=[("watching", "Watching"), ("completed", "Completed"), ("dropped", "Dropped")],
-                        prompt="Status",
-                        classes="control-item-select"
-                    )
-                    # Limit score to 10
-                    yield CounterBtn("Score", max_val=10, classes="control-item-btn")
-                    
+                    # REPLACED 'Select' with 'Button'
+                    yield Button("Add to List", id="btn-add-list", classes="control-item-btn", variant="primary")
+                    yield CounterBtn("Score", classes="control-item-btn")
                     if self.media_type == "tv":
-                        # Add tracking for both Seasons and Episodes
-                        yield CounterBtn("Season", classes="control-item-btn", id="btn-season")
-                        yield CounterBtn("Episodes", classes="control-item-btn", id="btn-episode")
+                        yield CounterBtn("Episodes", classes="control-item-btn")
                     else:
                         yield CounterBtn("Watch Count", classes="control-item-btn")
 
@@ -107,6 +97,12 @@ class DetailsView(Container):
 
             with VerticalScroll(id="dt-info-sidebar"):
                 yield Static("Loading additional info...", classes="sidebar-text", id="sidebar-info")
+
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        if event.button.id == "btn-add-list":
+            # Push the floating screen onto the app, which natively takes focus
+            self.app.push_screen(AddToListModal(self.item_data))
+            event.stop()
 
     async def on_mount(self) -> None:
         await self.load_details()
@@ -216,3 +212,18 @@ class DetailsView(Container):
                 poster_widget.image = str(img_path)
         except Exception as e:
             print(f"Failed to load poster: {e}")
+
+class ListView(Container):
+    def compose(self) -> ComposeResult:
+        # Category Tabs at the top
+        with Horizontal(id="list-tabs"):
+            yield Button("ALL", id="tab-all", classes="list-tab-btn", variant="primary")
+            yield Button("WATCHING", id="tab-watching", classes="list-tab-btn")
+            yield Button("COMPLETED", id="tab-completed", classes="list-tab-btn")
+            yield Button("PLANNING", id="tab-planning", classes="list-tab-btn")
+            yield Button("ON-HOLD", id="tab-onhold", classes="list-tab-btn")
+            yield Button("DROPPED", id="tab-dropped", classes="list-tab-btn")
+
+        # Container for the saved list items
+        with VerticalScroll(id="list-items-container"):
+            yield Static("List items will appear here..", classes="placeholder")

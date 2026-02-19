@@ -1,8 +1,8 @@
 from textual.screen import Screen
 from textual.app import ComposeResult
-from textual.widgets import Static, Input
+from textual.widgets import Static, Input, Button
 from textual.containers import Vertical, VerticalScroll
-from ui.widgets import ResultWidget, DetailsView
+from ui.widgets import ResultWidget, DetailsView, ListView
 
 # Use an 'r' before the string so backslashes don't break the formatting!
 HOME_ASCII = r"""
@@ -22,14 +22,25 @@ class HomeScreen(Screen):
     def compose(self) -> ComposeResult:
         with Vertical(id="sidebar"):
             yield Input(placeholder="Search Movies/TV Shows...", id="widget-1")
-            yield Static("Menu Options", id="widget-2")
-            yield Static("User Stats", id="widget-3")
-            yield Static("Settings", id="widget-4")
+            # changed to buttons so they are natively focusable via <tab>
+            yield Static("Menu Options", id="nav-list", classes="siderbar-btn")
+            yield Static("User Stats", id="nav-stats", classes="siderbar-btn")
+            yield Static("Settings", id="nav-settings", classes="siderbar-btn")
 
         with Vertical(id="main-content"):
             yield Static("Home / Search Results", id="widget-8")
             with VerticalScroll(id="results-container"):
                 yield Static(HOME_ASCII, id="home-ascii")
+
+    async def on_button_pressed(self, event: Button.Pressed) -> None:
+        if event.button.id == "nav-list":
+            content_area = self.query_one("#main-content")
+            # Remove whatever currently is in the main container
+            if content_area.children:
+                await content_area.children[-1].remove()
+            # Mount the new 6-tab list page
+            await content_area.mount(ListView())
+            event.stop
 
     async def on_input_submitted(self, event: Input.Submitted):
         query = event.value.strip()
